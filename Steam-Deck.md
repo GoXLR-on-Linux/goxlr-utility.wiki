@@ -31,6 +31,8 @@ sudo curl -o /etc/udev/rules.d/50-goxlr.rules https://raw.githubusercontent.com/
 sudo udevadm control --reload-rules
 ```
 
+You'll need to unplug, then re-plug the GoXLR after this step to apply the new udev rules.
+
 Finally, we'll install the GoXLR Utility binaries to `~/GoXLR`:
 ```bash
 mkdir ~/GoXLR
