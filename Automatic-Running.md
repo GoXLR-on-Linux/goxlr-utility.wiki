@@ -22,7 +22,7 @@ WantedBy=default.target
 ```
 
 Then run the following to enable the service:
-`systemctl --user daemon-reload`
+`systemctl --user daemon-reload`  
 `systemctl --user enable goxlr-daemon`
 
 This will make the utility automatically load when you log into your machine.
