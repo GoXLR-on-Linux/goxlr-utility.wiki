@@ -21,7 +21,7 @@ Slice=session.slice
 WantedBy=default.target
 ```
 
-Then run the following to enable the service:
+Then run the following to enable the service:  
 `systemctl --user daemon-reload`  
 `systemctl --user enable goxlr-daemon`
 
