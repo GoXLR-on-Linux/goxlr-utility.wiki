@@ -2,7 +2,7 @@ Eventually this will be handled automatically by the various installers and pack
 
 Note: This will only work if you've installed via .deb, .rpm or from AUR. If you've manually built the utility, you'll need to edit the `ExecStart` parameter to point to the correct place.
 
-create the file ~/.config/systemd/user/goxlr-daemon.service and place the following inside it:
+Create the file `~/.config/systemd/user/goxlr-daemon.service` and place the following inside it:
 ```systemd
 [Unit]
 Description=GoXLR Utility Daemon
