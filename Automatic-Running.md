@@ -27,7 +27,7 @@ Then run the following to enable the service:
 
 This will make the utility automatically load when you log into your machine.
 
-To start the Utility right now (without needing to log off and on again), ensure it's not running anywhere else and run:
+To start the Utility right now (without needing to log off and on again), ensure it's not running anywhere else and run:  
 `systemctl --user start goxlr-daemon`
 
 To verify it's running, either open a browser to http://localhost:14564, or run `systemctl --user status goxlr-daemon` which should list the `Active` state as `active (running)`.
