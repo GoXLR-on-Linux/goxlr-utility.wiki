@@ -8,4 +8,6 @@ Once there, run `cargo build --release`, and let the build process run.
 
 Once complete, the binaries will be in `target/release/`, and you'll be looking for the `goxlr-daemon` and `goxlr-client`.
 
+Please be reminded, as per the MIT and MusicTribe licenses included in these repositories, which distribution of the binaries is permitted, the licenses must be included.
+
 And that's it :)
