@@ -7,6 +7,7 @@ Create the file `~/.config/systemd/user/goxlr-daemon.service` and place the foll
 [Unit]
 Description=GoXLR Utility Daemon
 Requires=graphical-session.target
+PartOf=graphical-session.target
 After=pulseaudio.service
 After=pipewire.service
 
