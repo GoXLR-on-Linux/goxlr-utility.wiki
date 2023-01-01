@@ -67,3 +67,58 @@ When working in a UI, you'll need to be considerate of patch events for your own
 In addition, if you're modifying the volume of a fader on the full sized GoXLR, the GoXLR itself will trigger internal events for the volume changes to the fader as the motorized sliders move, which the daemon will pick up and emit as a new patch (unfortunately, the GoXLR itself is authoritative as far as volumes are concerned, and being physical may overshoot / undershoot an intended target making it difficult to handle daemon-side), sending a command to the Daemon which sets the volume from 0 to 255 could result in many patch events as the fader moves.
 
 In the WebUI, this is solved by temporarily ignoring patch events for sliders while the user is actively manipulating them. Once the user finishes, simply replace the value in the `Status` object with the new value, which will ostensibly be the same value as the last change sent to the Daemon. While this might not perfectly catch overshoot / undershoot, and could leave the `Status` object slightly desynced, it's generally close enough.
+
+# Messages
+While not formally documented (yet!), determining the JSON messages to send across to the GoXLR is relatively straight forward. All of the commands and responses are defined in the `ipc` crates [`lib.rs`](https://github.com/GoXLR-on-Linux/goxlr-utility/blob/main/ipc/src/lib.rs) file, `DaemonRequest` are the requests, and `DaemonResponse` are the possible responses.
+
+## Sending
+All requests should be derived from the `DaemonRequest` enum, if you send a request that's not listed there, or is of an incorrect format, an error will be returned. Serialization of the enums is straight forward, the constant is converted to a String, and the parameters are represented either by themselves, or as an Array if there's more than one. If there *ARE* parameters, the command needs to be wrapped in a JSON object `{}` so the `DaemonRequest::GetStatus` constant is represented in JSON as:
+```javascript
+"GetStatus"
+```
+
+With this information, we can infer the behavior of the `DaemonRequest::OpenPath` command, `PathTypes` is an enum, and we know the constants are just represented as Strings in the JSON, and there's only one parameter, so an array isn't needed, but it needs to be wrapped in an object, so to open the profiles directory, the JSON would be:
+```javascript
+{ "OpenPath": "Profiles" } 
+```
+
+And `DaemonRequest::Command` has two parameters, which need to be represented as an array, so we end up with:
+```javascript
+{ "Command": [String, GoXLRCommand] }
+```
+The `String` in this case is a device serial number (they're included in the `DaemonStatus` response).. As for the `GoXLRCommand`, this is another enum further down the same file, listing all of the device commands that can be sent. These commands all serialize out the same way as the top level elements. It should be noted, that the commands include a lot of types, these can be found in the `types` crates [`lib.rs`](https://github.com/GoXLR-on-Linux/goxlr-utility/blob/main/types/src/lib.rs) file. They're all enums, so their values get sent as Strings.
+
+So to set a Fader, we look to the `GoXLRCommand::SetFader` constant, it requires a `FaderName` and a `ChannelName` (both defined in the `types` crate), so we'll change Fader `A` to the channel `Mic`, remembering to start at the `DaemonRequest` level, we end up with:
+```javascript
+{ "Command": [Serial, { "SetFader": ["A", "Mic"] } ] }
+```
+
+## Receiving
+Serialization of responses tends to behave in exactly the same way as serializing requests, except they're based on the `DaemonResponse` enum. when executing a `GoXLRCommand`, you'll get one of two responses, either `Ok` as a string by itself, or an error:
+
+```javascript
+{ "Error": "This is an Error!" }
+```
+Obviously, errors can be sent for any Request. 
+
+There are three other types of responses, `HttpSettings` fetched by calling `GetHttpState`, `DaemonStatus` fetched by calling `GetStatus` and `Patch`, discussed earlier in the websocket section.
+
+Serialisation of these structs is pretty straight forward, although they're defined in the `ipc` crates [`device.rs`]() file.
+
+In the case of a struct, the values inside it are represented as `key: value` pairs, so for example a `DaemonConfig` inside the DaemonStatus struct would be represented as:
+
+```javascript
+/* "Status" is from DaemonResponse */
+"Status": {
+  "config": {
+    "daemon_version": "0.9.0",
+
+    /* Rust boolean is mapped directly to javascript boolean */
+    "autostart_enabled": true,
+    "show_tray_icon": true
+  },
+  ...
+}
+```
+
+
