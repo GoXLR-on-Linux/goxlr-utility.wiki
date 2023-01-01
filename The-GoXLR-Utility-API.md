@@ -33,11 +33,11 @@ So for example, to fetch the Daemon Status, you'd simply send a `"GetStatus"` me
 ## Websocket Requests
 Websockets behave slightly differently than simple requests due to extra async behaviors to consider. The websocket supports asynchronous reuse, allowing you to send commands with potentially different execution lengths, and get the response as soon as it's available (Note that all requests will be processed in the order received). The main issue that this can cause is that the responses may not arrive in the order they are sent, so an ID is required to be attached to all requests, which will be returned with the response.
 
-So an example DaemonStatus request will look something like this:
+So an example GetStatus request will look something like this:
 ```javascript
 {
     id: 72, /* id is an unsigned 32bit integer */
-    data: "DaemonStatus",
+    data: "GetStatus",
 }
 ```
 
