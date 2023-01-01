@@ -26,7 +26,7 @@ If you're a C# / Other Language user, there's a *VERY* basic example on handling
 If your intent is to use the web based interfaces, you'd want to perform a `GetHttpState`, which will return a json structure detailing the location and state of the web interface.
 
 ## Simple HTTP Request
-Once you have the web server details (or assumed the defaults), you can use HTTP to Send commands to the daemon. These are incredibly simple, send a `POST` request with `Content-Type: application/json` to `/api/command` and you'll receive a JSON response. (more on messaging later).
+Once you have the web server details (or assumed the defaults), you can use HTTP to Send commands to the daemon. These are incredibly simple, send a `POST` request with `Content-Type: application/json` to `/api/command`, with the request in the body and you'll receive a JSON response. (more on messaging later).
 
 So for example, to fetch the Daemon Status, you'd simply send a `"DamonStatus"` message to the endpoint, and will receive the `"Status" {..}` response.
 
