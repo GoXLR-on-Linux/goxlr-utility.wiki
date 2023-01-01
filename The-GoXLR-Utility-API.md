@@ -1,11 +1,62 @@
-WIP :p
-
 The GoXLR Utility is an 'API Driven' application, meaning all configuration happens via an API. The `goxlr-client` 
 binary and Web UI are examples of API clients, and the message format is simple JSON.
 
+# Communication Methods
 There are currently three methods of communicating with the API:
 * The Unix Socket `/tmp/goxlr.socket`, or on Windows the Named Pipe `@goxlr.socket` which are always present
-* Simple HTTP Requests
+* Simple HTTP Requests via `/api/command` on the embedded web server
+* Websocket communication via `/api/websocket` on the embedded web server.
 
-Unix socket (created as `/tmp/goxlr.socket`, and the `@goxlr.socket` named pipe on Windows) which are always present,
-simple HTTP requests via `/api/command`, and from a websocket on the `/api/websocket` web endpoint.  
+Note, that all three interfaces have the same JSON message processing and responses attached to them (so any command will work on all three), however the websocket has an additional JSON Patch mechanism, for real-time updates.
+
+We'll go through each of these, and how to communicate with them.
+
+## Unix Socket / Named Pipe
+These should be your primary point of entry to the utility, even if you intend to use the HTTP channels for actual work. They will always be present, and active, so long as the GoXLR Utility is running. Users can turn off the web server component of the Daemon, or change the port, but this socket can be used to determine if that's the case.
+
+The message send / receive format is relatively straight forward:  
+`[Message Length as 32bit BigEndian Integer][JSON Message]`
+
+These sockets are simple send / receive, you send a request, you get a response in the same format. To parse out the JSON response, you would read the length, then use that to read the message.
+
+If you're writing in rust, you can utilize the [`interprocess`](https://crates.io/crates/interprocess) crate, along with the utilities [`ipc`](https://github.com/GoXLR-on-Linux/goxlr-utility/tree/main/ipc) crate to automatically handle connections and marshaling data. Check out the [`goxlr-client`](https://github.com/GoXLR-on-Linux/goxlr-utility/blob/main/client/src/main.rs) for an example on how to do this.
+
+If you're a C# / Other Language user, there's a *VERY* basic example on handling this socket available as a [GitHub Gist](https://gist.github.com/FrostyCoolSlug/9ec991081964633d18f1421176a584d8).
+
+If your intent is to use the web based interfaces, you'd want to perform a `GetHttpState`, which will return a json structure detailing the location and state of the web interface.
+
+## Simple HTTP Request
+Once you have the web server details (or assumed the defaults), you can use HTTP to Send commands to the daemon. These are incredibly simple, send a `POST` request with `Content-Type: application/json` to `/api/command` and you'll receive a JSON response. (more on messaging later).
+
+So for example, to fetch the Daemon Status, you'd simply send a `"DamonStatus"` message to the endpoint, and will receive the `"Status" {..}` response.
+
+## Websocket Requests
+Websockets behave slightly differently than simple requests due to extra async behaviors to consider. The websocket supports asynchronous reuse, allowing you to send commands with potentially different execution lengths, and get the response as soon as it's available (Note that all requests will be processed in the order received). The main issue that this can cause is that the responses may not arrive in the order they are sent, so an ID is required to be attached to all requests, which will be returned with the response.
+
+So an example DaemonStatus request will look something like this:
+```javascript
+{
+    id: 72, /* id is an unsigned 32bit integer */
+    data: "DaemonStatus",
+}
+```
+
+And responses will follow a similar format:
+```javascript
+{
+    id: 72, /* Matches the Request */
+    data: { "Status" {..} }
+}
+```
+How to match up requests and responses is an exercise for the integrator, I use simple javascript promises in the Web UI.
+
+### JSON Patching
+Whenever anything about the GoXLR changes (be it a physical interaction, or another app changing a setting), a [JSON Patch](https://jsonpatch.com/) message is emitted to any and all clients connected via websockets.
+
+This patch is intended to be applied to a `Status` object received from executing a `DaemonStatus` message, although how this is achieved may be dependent on your platform or language, some options include:
+* Directly mutating the Status structure (`fast-json-patch` for javascript, possibly Reflection in type-safe languages)
+* Storing the raw JSON response from `DaemonStatus`, patching that, and replacing any de-serialized objects
+* Serialize an object back to JSON, patch the JSON, then de-serialize replacing the original object
+
+For a rust example on handling the websocket and patches, check out [this project](https://github.com/FrostyCoolSlug/goxlr-obs-fader-sync/), it fetches the websocket address from the unix socket, grabs the `Status`, patches whenever updates arrive, and updates an audio source in OBS whenever a specific channel volume changes (either via fader, or the UI), it could be the basis for a 'VOD Track' implementation.
+
