@@ -133,7 +133,7 @@ And map to:
 "mixers": {
   "SERIAL_NUMBER": {
     /* Into the MixerStatus object */
-    hardware: {
+    "hardware": {
      ...
     }
   },
