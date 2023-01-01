@@ -120,5 +120,31 @@ In the case of a struct, the values inside it are represented as `key: value` pa
   ...
 }
 ```
+For anything that's an `Option`, there will be either a value, or `null`, this generally applies to feature that aren't present on a Mini.
+  
+For Maps (`EnumMap`, `HashMap`, `BTreeMap`), the first type is the key, and the second the value, for example, the `mixers` are defined in rust as:
 
+```rust
+    pub mixers: HashMap<String, MixerStatus>,
+```
 
+And map to:
+```javascript
+"mixers": {
+  "SERIAL_NUMBER": {
+    /* Into the MixerStatus object */
+    hardware: {
+     ...
+    }
+  },
+  "SERIAL_NUMBER_2": {
+    ...
+  }
+}
+```
+For the `EnumMap<A, B>` type, all keys of type A are *GUARANTEED* to be present and set in the response, in `HashMap`s and `BTreeMap`s that guarantee is not met (note, in future releases, some HashMaps may be converted to EnumMaps).
+
+And finally, for types defined as `Vec`, they will be presented as a simple Javascript array.
+
+# Conclusion
+Hopefully that should be enough to get you going with the API, hit me up on discord if you have any questions or need a hand. Often the best way to get a handle on the Requests and Responses would be to open a web browser's development console with the UI open, and watch the Web Socket there do its magic as you make changes.
