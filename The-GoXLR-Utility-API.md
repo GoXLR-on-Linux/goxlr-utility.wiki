@@ -60,3 +60,10 @@ This patch is intended to be applied to a `Status` object received from executin
 
 For a rust example on handling the websocket and patches, check out [this project](https://github.com/FrostyCoolSlug/goxlr-obs-fader-sync/), it fetches the websocket address from the unix socket, grabs the `Status`, patches whenever updates arrive, and updates an audio source in OBS whenever a specific channel volume changes (either via fader, or the UI), it could be the basis for a 'VOD Track' implementation.
 
+
+#### A Patching Warning..
+When working in a UI, you'll need to be considerate of patch events for your own changes. When sending a change to the daemon, in addition to the general 'Ok' response, it will emit a 'Patch' event for that change, confirming it has been made. Depending on the type of interaction, and the speed of updates, the patches may be slightly behind what has been sent (an example is spamming a slider up and down really fast), and if you've mapped your component directly to the `Status` value there might be some contention over the actual value.
+
+In addition, if you're modifying the volume of a fader on the full sized GoXLR, the GoXLR itself will trigger internal events for the volume changes to the fader as the motorized sliders move, which the daemon will pick up and emit as a new patch (unfortunately, the GoXLR itself is authoritative as far as volumes are concerned, and being physical may overshoot / undershoot an intended target making it difficult to handle daemon-side), sending a command to the Daemon which sets the volume from 0 to 255 could result in many patch events as the fader moves.
+
+In the WebUI, this is solved by temporarily ignoring patch events for sliders while the user is actively manipulating them. Once the user finishes, simply replace the value in the `Status` object with the new value, which will ostensibly be the same value as the last change sent to the Daemon. While this might not perfectly catch overshoot / undershoot, and could leave the `Status` object slightly desynced, it's generally close enough.
