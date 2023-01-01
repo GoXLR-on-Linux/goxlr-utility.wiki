@@ -15,7 +15,7 @@ We'll go through each of these, and how to communicate with them.
 These should be your primary point of entry to the utility, even if you intend to use the HTTP channels for actual work. They will always be present, and active, so long as the GoXLR Utility is running. Users can turn off the web server component of the Daemon, or change the port, but this socket can be used to determine if that's the case.
 
 The message send / receive format is relatively straight forward:  
-`[Message Length as 32bit BigEndian Integer][JSON Message]`
+`[Message Length as unsigned 32bit BigEndian Integer][JSON Message]`
 
 These sockets are simple send / receive, you send a request, you get a response in the same format. To parse out the JSON response, you would read the length, then use that to read the message.
 
