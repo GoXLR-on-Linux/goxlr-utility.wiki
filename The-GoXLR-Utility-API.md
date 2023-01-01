@@ -53,9 +53,9 @@ How to match up requests and responses is an exercise for the integrator, I use 
 ### JSON Patching
 Whenever anything about the GoXLR changes (be it a physical interaction, or another app changing a setting), a [JSON Patch](https://jsonpatch.com/) message is emitted to any and all clients connected via websockets.
 
-This patch is intended to be applied to a `Status` object received from executing a `DaemonStatus` message, although how this is achieved may be dependent on your platform or language, some options include:
+This patch is intended to be applied to a `Status` object received from executing a `GetStatus` message, although how this is achieved may be dependent on your platform or language, some options include:
 * Directly mutating the Status structure (`fast-json-patch` for javascript, possibly Reflection in type-safe languages)
-* Storing the raw JSON response from `DaemonStatus`, patching that, and replacing any de-serialized objects
+* Storing the raw JSON response from `GetStatus`, patching that, and replacing any de-serialized objects
 * Serialize an object back to JSON, patch the JSON, then de-serialize replacing the original object
 
 For a rust example on handling the websocket and patches, check out [this project](https://github.com/FrostyCoolSlug/goxlr-obs-fader-sync/), it fetches the websocket address from the unix socket, grabs the `Status`, patches whenever updates arrive, and updates an audio source in OBS whenever a specific channel volume changes (either via fader, or the UI), it could be the basis for a 'VOD Track' implementation.
@@ -86,7 +86,7 @@ And `DaemonRequest::Command` has two parameters, which need to be represented as
 ```javascript
 { "Command": [String, GoXLRCommand] }
 ```
-The `String` in this case is a device serial number (they're included in the `DaemonStatus` response).. As for the `GoXLRCommand`, this is another enum further down the same file, listing all of the device commands that can be sent. These commands all serialize out the same way as the top level elements. It should be noted, that the commands include a lot of types, these can be found in the `types` crates [`lib.rs`](https://github.com/GoXLR-on-Linux/goxlr-utility/blob/main/types/src/lib.rs) file. They're all enums, so their values get sent as Strings.
+The `String` in this case is a device serial number (they're included in the `GetStatus` response).. As for the `GoXLRCommand`, this is another enum further down the same file, listing all of the device commands that can be sent. These commands all serialize out the same way as the top level elements. It should be noted, that the commands include a lot of types, these can be found in the `types` crates [`lib.rs`](https://github.com/GoXLR-on-Linux/goxlr-utility/blob/main/types/src/lib.rs) file. They're all enums, so their values get sent as Strings.
 
 So to set a Fader, we look to the `GoXLRCommand::SetFader` constant, it requires a `FaderName` and a `ChannelName` (both defined in the `types` crate), so we'll change Fader `A` to the channel `Mic`, remembering to start at the `DaemonRequest` level, we end up with:
 ```javascript
