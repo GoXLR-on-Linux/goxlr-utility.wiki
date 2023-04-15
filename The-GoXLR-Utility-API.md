@@ -44,8 +44,8 @@ So an example GetStatus request will look something like this:
 And responses will follow a similar format:
 ```javascript
 {
-    id: 72, /* Matches the Request */
-    data: { "Status" {..} }
+    "id": 72, /* Matches the Request */
+    "data": { "Status" {..} }
 }
 ```
 How to match up requests and responses is an exercise for the integrator, I use simple javascript promises in the Web UI.
