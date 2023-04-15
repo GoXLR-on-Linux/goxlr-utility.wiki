@@ -36,8 +36,8 @@ Websockets behave slightly differently than simple requests due to extra async b
 So an example GetStatus request will look something like this:
 ```javascript
 {
-    id: 72, /* id is an unsigned 32bit integer */
-    data: "GetStatus",
+    "id": 72, /* id is an unsigned 32bit integer */
+    "data": "GetStatus",
 }
 ```
 
