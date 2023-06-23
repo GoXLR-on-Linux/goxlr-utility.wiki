@@ -33,7 +33,7 @@ Building by hand is relatively simple, you start off with a single command:
 This will simply build the utility into the `target/debug` directory. We can enhance the build in various ways:
 
 * Support the TTS feature, install the needed dependencies and add `--features "tts"` to the build command
-* Create optimised binaries, add `--release` to the build path (Binaries are produced in `target/release`)
+* Create optimised binaries, add `--release` to the build command (Binaries are produced in `target/release`)
 
 So for an optimised, TTS enabled release, you'd run:
 
