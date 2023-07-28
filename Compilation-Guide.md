@@ -20,6 +20,10 @@ If you require a specific feature or development branch (for example, the `dev-0
 
 If there have been new commits, and you need to update your source tree, simply run `git pull` to update everything. 
 
+## Linux Permissions
+Linux needs to have permission from udev in order to be able to access the GoXLR in user space, so the following needs to be performed before you compile and attempt to run the utility:
+
+`sudo cp 50-goxlr.rules /etc/udev/rules.d/50-goxlr.rules && sudo udevadm control --reload-rules && sudo udevadm trigger`
 
 ## Building
 ### Linux Speedrun
