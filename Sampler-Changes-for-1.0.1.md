@@ -1,11 +1,13 @@
 This page is to detail changes in the Sampler which are being applied to the GoXLR Utility `v1.0.1`.
 
 **Before**
+---
 When adding a Sample to the Sampler, a gain calculation is performed based on the [EBU R 128](https://en.wikipedia.org/wiki/EBU_R_128) standard for broadcasting, this attempts to either bring the audio volume up, or reduce it so it achieves a 'fixed' level in an attempt to normalise samples to a consistent level. This functionality is present on the GoXLR Utility, and the official GoXLR App.
 
 When recording a sample, no gain calculation is applied. So if your recorded sample is quiet, it will be played back quietly. If you remove then re-add the sample, the above calculation is performed and it'll be normalised appropriately. Again, this behaviour is in-line with the official GoXLR App.
 
 **After**
+---
 As of the GoXLR Utility `v1.0.1`, gain calculation will be automatically applied to recorded samples, to give the same level of normalisation as if the samples were being added manually.
 
 The goal of this change is to provide a much more consistent experience when dealing with Samples and their volumes, everything will be normalised and adjusted regardless of the method used to add a sample.
