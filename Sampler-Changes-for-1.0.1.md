@@ -12,7 +12,7 @@ Below are details of the existing behaviours in the official GoXLR App and the U
 
 **Before**
 ---
-When adding a Sample via the UI, a gain calculation is performed based on the [EBU R 128](https://en.wikipedia.org/wiki/EBU_R_128) standard for broadcasting. This attempts to normalise the Sample's volume by either bring the audio volume up, or reducing it, so all Samples are added at a constant level. This functionality is present in the GoXLR Utility, and the official GoXLR App.
+When adding a Sample via the UI, a gain calculation is performed based on the [EBU R 128](https://en.wikipedia.org/wiki/EBU_R_128) standard for broadcasting. This attempts to normalise the Sample's volume by either bring the audio volume up, or reducing it, so all Samples are added at a constant volume. This functionality is present in the GoXLR Utility, and the official GoXLR App.
 
 When recording a sample by holding a button, no gain calculation is applied. So if your recorded sample is quiet, it will be played back quietly. If you remove then re-add the sample, the above calculation is performed and it'll be normalised appropriately. Again, in the Utility, this behaviour is in-line with the official GoXLR App.
 
