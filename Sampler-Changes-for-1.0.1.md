@@ -16,4 +16,4 @@ When recording a sample, no gain calculation is applied. So if your recorded sam
 ---
 As of the GoXLR Utility `v1.0.1`, gain calculation will be automatically performed in real-time as a Sample is being recorded, and then immediately applied when the recorded Sample is added to the button. This will ensure the same level of normalisation exists on the recorded Sample, as if the samples were being added manually.
 
-In addition, a manual volume adjustment slider is being added. This will allow you to adjust the volume of a sample between 0% and 200% of it's originally calculated gain, allowing you to manually tweak Samples which may otherwise be too quiet, or too loud.
+In addition, a manual volume adjustment slider is being added. This will allow you to adjust the volume of a sample between 0% and 200% of it's originally calculated gain, allowing you to manually tweak Samples which may otherwise be too quiet, or too loud. In 99% of cases you shouldn't need to change the level as normalisation should keep things in line, so please use responsibly :)
