@@ -4,6 +4,7 @@ This page is to detail changes in the Sampler which are being applied to the GoX
 ---
 There's been a lot of discussion as to the behaviour of the Sampler, both on Discord and here on Github [#119], mostly around the inconsistent Sample volume behaviour defined by whether a Sample was 'Live Recorded' or 'Added Manually'. As a general rule while developing the GoXLR Utility I've ensured that, for features that are common, I've maintained a 1:1 match in behaviour with the official app, however, in this case I'm changing how the Utility handles Samples in order to provide more consistent and predictable outcomes. While I could arguably put these changes behind a setting, I feel like adding another option on top of something that already causes confusion would ultimately make the problem worse!
 
+Below are details of the existing behaviours in the official GoXLR App and the Utility up to this point, along with details on how things will be different in the Utility going forward.
 
 **Before**
 ---
