@@ -1,5 +1,10 @@
 This page is to detail changes in the Sampler which are being applied to the GoXLR Utility `v1.0.1`.
 
+**Context**
+---
+There's been a lot of discussion as to the behaviour of the Sampler, both on Discord and here on Github [#119], mostly around the inconsistent Sample volume behaviour defined by whether a Sample was 'Live Recorded' or 'Added Manually'. As a general rule while developing the GoXLR Utility I've ensured that, for features that are common, I've maintained a 1:1 match in behaviour with the official app, however, in this case I'm changing how the Utility handles Samples in order to provide more consistent and predictable outcomes. While I could arguably put these changes behind a setting, I feel like adding another option on top of something that already causes confusion would ultimately make the problem worse!
+
+
 **Before**
 ---
 When adding a Sample to the Sampler, a gain calculation is performed based on the [EBU R 128](https://en.wikipedia.org/wiki/EBU_R_128) standard for broadcasting, this attempts to either bring the audio volume up, or reduce it so it achieves a 'fixed' level which should normalise samples to a consistent level. This functionality is present on the GoXLR Utility, and the official GoXLR App.
