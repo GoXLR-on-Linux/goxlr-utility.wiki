@@ -23,7 +23,7 @@ If you're writing in rust, you can utilize the [`interprocess`](https://crates.i
 
 If you're a C# / Other Language user, there's a *VERY* basic example on handling this socket available as a [GitHub Gist](https://gist.github.com/FrostyCoolSlug/9ec991081964633d18f1421176a584d8).
 
-If your intent is to use the web based interfaces, you'd want to perform a `GetHttpState`, which will return a json structure detailing the location and state of the web interface.
+If your intent is to use the web based interfaces, you'd want to perform a `GetStatus` request, which will return `http_settings` as part of the response json structure detailing the location and state of the web interface.
 
 ## Simple HTTP Request
 Once you have the web server details (or assumed the defaults), you can use HTTP to Send commands to the daemon. These are incredibly simple, send a `POST` request with `Content-Type: application/json` to `/api/command`, with the request in the body and you'll receive a JSON response. (more on messaging later).
