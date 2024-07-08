@@ -106,11 +106,50 @@ Adding and adjusting how things run is generally an excersize for the user, but 
 
 ^z::{
 	Run "C:\Program Files\GoXLR Utility\goxlr-client-quiet.exe profiles device save"
-	Run "C:\Program Files\GoXLR Utility\goxlr-client-quiet.exe profiles device load Default"
+	Run "C:\Program Files\GoXLR Utility\goxlr-client-quiet.exe profiles device load Headphones"
 }
 !z::{
 	Run "C:\Program Files\GoXLR Utility\goxlr-client-quiet.exe profiles device save"
-	Run "C:\Program Files\GoXLR Utility\goxlr-client-quiet.exe profiles device load Frosty"
+	Run "C:\Program Files\GoXLR Utility\goxlr-client-quiet.exe profiles device load Speakers"
 }
 ```
-And now when triggering a profile change from the keyboard, the old profile will be saved first. This method can be used to perform any number of commands either before or after loading a profile
+And now when triggering a profile change from the keyboard, the old profile will be saved first. This method can be used to perform any number of commands either before or after loading a profile, so the skys the limit!
+
+### Advanced Example
+**Note**: This guide requires some knowledge of JSON, and JSON Path, and some general programming practises.
+
+The GoXLR Utility has multiple ways of fetching data from the API which AHK is able to ingest and process. There are multiple ways to fetch this data, for a basic overview of the entire state of the GoXLR in JSON format you can open http://localhost:14564/api/get-devices in a browser window.
+
+The Utility's API also supports fetching individual values based on a JSON path of the above state. So as an example, you can use the API with a JSON Path to fetch the currently loaded profile: http://localhost:14564/api/path?path=$.mixers..profile_name
+
+So what can we do with this? Well, quite a lot! In the above simple example we have two separate keys to switch between the profiles, but using this information we can have a single button simply toggle between profiles depending on which profile is currently active:
+
+```ahk
+#Requires AutoHotkey v2.0
+
+!z::
+{
+	; The URL to fetch just the currently active Profile Name
+	url := "http://localhost:14564/api/path?path=$.mixers..profile_name"
+
+	; Send the HTTP Request and Fetch the Profile
+	whr := ComObject("WinHttp.WinHttpRequest.5.1")
+	whr.Open("GET", url, true)
+	whr.Send()
+	whr.waitForResponse()
+	profile := whr.ResponseText
+	
+	; Save the Active Profile
+	Run "C:\Program Files\GoXLR Utility\goxlr-client-quiet.exe profiles device save"
+
+	; We use InStr to save having to parse JSON
+	If InStr(profile, "Headphones")
+		Run "C:\Program Files\GoXLR Utility\goxlr-client-quiet.exe profiles device load Speakers"
+	else
+		Run "C:\Program Files\GoXLR Utility\goxlr-client-quiet.exe profiles device load Headphones"
+}
+```
+Now if you hold Alt then press Z it'll toggle between the two profiles. This methodology can be used for a magnitude of different things where you can read a state from the Utility and make decisions based on it, and it's not limited to AHK!
+
+## Conclusion
+This should give a good overview of how to use the CLI and leverage it in scripts to perform simple changes to the GoXLR. A shoutout goes to WheelyNerman on Discord who was the first to experiment with using the API alongside an AHK script to toggle a setting.
