@@ -12,7 +12,7 @@ The `goxlr-client` binary is installed alongside the Utility, and accessing it i
 Now you can run `goxlr-client` and it will present you with the initial help text.
 
 ### Navigating the help
-The GoXLR Utility CLI is broken down into a seried of 'commands' which each have their own commands, which eventually drill down to an action. Each 'section' will display a help message if a command is incomplete to help direct us to where we need to go.
+The GoXLR Utility CLI is broken down into a series of 'commands' which each have their own commands, which eventually drill down to an action. Each 'section' will display a help message if a command is incomplete to help direct us to where we need to go.
 
 In this example, we're going to navigate the CLI in an attempt to Load a profile called `Frosty`. Some arguments and text has been removed from the following snippets just to help keep things clean, and provide clearer direction on what needs to be looked at.
 
