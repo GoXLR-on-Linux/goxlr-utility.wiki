@@ -8,4 +8,4 @@ Fedora Atomic distributions (including Bazzite) do not permit direct installatio
 
 Once rebooted, you should be able to start the GoXLR Utility from your applications menu as you would a normal app, and it should immediately pop up the UI configuration.
 
-As always, if you want the app to auto-start on Boot, you can enable it in System -> Utility Settings
+As always, if you want the app to auto-start on Boot, you can enable it in `System -> Utility Settings`
