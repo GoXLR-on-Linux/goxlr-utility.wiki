@@ -3,7 +3,7 @@ The GoXLR Utility requires files to be placed inside the main system (specifical
 Fedora Atomic distributions (including Bazzite) do not permit direct installation of RPM files, instead you need to 'overlay' the Utility on top of the installation. Here are some instructions to get you going.
 
 1) Download the latest non-SUSE RPM version of the Utility from [here](https://github.com/goxlr-on-linux/goxlr-utility/releases/latest)
-2) Install it using `rpm-ostree install <RPM>` (Replacing the RPM with the path to the file you downloaded)
+2) Install it using `rpm-ostree install RPM` (Replacing `RPM` with the path to the file you downloaded)
 3) Reboot your Machine
 
 Once rebooted, you should be able to start the GoXLR Utility from your applications menu as you would a normal app, and it should immediately pop up the UI configuration.
