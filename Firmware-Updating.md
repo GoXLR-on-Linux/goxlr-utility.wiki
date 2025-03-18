@@ -7,6 +7,8 @@ Now that the big, scary, but ultimately important message is out the way, lets t
 # Firmware Updating
 Version 1.2.0 of the GoXLR Utility now provides the ability to update the firmware on your GoXLR Device, both the full sized device and the Mini are supported. Collectively there have been over 300 firmware flashes done with this code without issue, both upgrades and downgrades on both the Mini and Full Device, so (keeping the above warning in mind), we do consider this process safe. We have been able to confirm that the behaviour of the GoXLR Utility matches the official behaviour, so there's quite high level of confidence when it comes to handling this.
 
+
+## Update Sites
 The GoXLR Utility has a new option in `System` -> `Utility Settings` which allows you to choose which TC-Helicon update site you would like to use for the firmware update process. The GoXLR Utility version 1.2.0 supports the beta 'Stream Mix 2' firmware which is selectable as the 'Beta' site as well as the latest stable Submix release, labelled as the 'Live' site.
 
 The firmware files are provided by, and downloaded from, the official TC-Helicon update sites. `main.rs` contains the code:
