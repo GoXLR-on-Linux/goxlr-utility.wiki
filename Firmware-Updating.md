@@ -33,6 +33,8 @@ The Mix 2 firmware is supported in this version of the GoXLR Utility, and will b
 
 If the Utility determines that you are not running an appropriate driver under Windows to handle this firmware, a banner will be placed at the bottom of the Utility's UI with a link to fetch the latest driver. Again, this link goes to the official TC-Helicon servers for the download. 
 
+For Linux users, we're working on support, initial behaviours will be available in `alsa-lib` and `alsa-ucm-conf` v1.2.14. These do not have a release date at this point.
+
 # Custom Firmware Uploading
 If you would like to use an official firmware that's not actively available on the update sites and have the binary file available, you can hold Ctrl + Shift when clicking the 'Firmware Update' button in the System tab of the Utility. 
 
