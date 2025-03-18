@@ -23,7 +23,7 @@ To utilise the sources `primary_worker.rs` has the `check_firmware_versions` met
 TL;DR: **The GoXLR Utility does not contain or distribute any GoXLR firmware files**, all files are fetched from the official TC-Helicon / MusicTribe update sites. This can be verified by looking at the code and the GitHub Actions when building the release versions of the Utility.
 
 ### 'Live' Site
-The live site contains the firmware for the current 'production' firmware, this at this point in time is the SubMix firmware released in July 2024.
+The live site contains the firmware for the current 'production' firmware, which at this point in time is the SubMix firmware released in July 2024.
 
 ### 'Beta Site'
 The Beta site contains the firmware for the 'Mix 2' firmware, released in October 2024. The Utility can handle this firmware perfectly, while the official app has some issues with output handling.
