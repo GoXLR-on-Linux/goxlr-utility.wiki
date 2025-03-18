@@ -9,7 +9,7 @@ Version 1.2.0 of the GoXLR Utility now provides the ability to update the firmwa
 
 
 ## Update Sites
-The GoXLR Utility has a new option in `System` -> `Utility Settings` which allows you to choose which TC-Helicon update site you would like to use for the firmware update process. The GoXLR Utility version 1.2.0 supports the beta 'Stream Mix 2' firmware which is selectable as the 'Beta' site as well as the latest stable Submix release, labelled as the 'Live' site.
+The GoXLR Utility has a new option in `System` -> `Utility Settings` which allows you to choose which TC-Helicon update site you would like to use for the firmware update process. The GoXLR Supports a 'Live' and a 'Beta' Update site.
 
 The firmware files are provided by, and downloaded from, the official TC-Helicon update sites. `main.rs` contains the code:
 ```rust
@@ -21,6 +21,12 @@ const FIRMWARE_PATHS: EnumMap<FirmwareSource, &str> = EnumMap::from_array([
 To utilise the sources `primary_worker.rs` has the `check_firmware_versions` method which downloads the update manifests from the aforementioned paths to confirm the versions, and `firmware_update.rs` contains the `download_firmware` function which handles downloading the files from the appropriate update site. 
 
 TL;DR: **The GoXLR Utility does not contain or distribute any GoXLR firmware files**, all files are fetched from the official TC-Helicon / MusicTribe update sites. This can be verified by looking at the code and the GitHub Actions when building the release versions of the Utility.
+
+### 'Live' Site
+The live site contains the firmware for the current 'production' firmware, this at this point in time is the SubMix firmware released in July 2024.
+
+### 'Beta Site'
+The Beta site contains the firmware for the 'Mix 2' firmware, released in October 2024. The Utility can handle this firmware perfectly, while the official app has some issues with output handling.
 
 ## The Mix 2 Firmware
 The Mix 2 firmware is supported in this version of the GoXLR Utility, and will be presented on the routing table as expected. 
