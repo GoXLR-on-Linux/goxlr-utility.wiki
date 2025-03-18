@@ -23,7 +23,7 @@ TL;DR: **The GoXLR Utility does not contain or distribute any GoXLR firmware fil
 ## The Mix 2 Firmware
 The Mix 2 firmware is supported in this version of the GoXLR Utility, and will be presented on the routing table as expected. 
 
-If the Utility determines that you are not running an appropriate driver to handle this firmware, a banner will be placed at the bottom of the Utility's UI with a link to fetch the latest driver. Again, this link goes to the official TC-Helicon servers for the download. 
+If the Utility determines that you are not running an appropriate driver under Windows to handle this firmware, a banner will be placed at the bottom of the Utility's UI with a link to fetch the latest driver. Again, this link goes to the official TC-Helicon servers for the download. 
 
 # Custom Firmware Uploading
 If you would like to use an official firmware that's not actively available on the update sites, and have the binary file available, you can hold Ctrl + Shift when clicking the 'Firmware Update' button in the System tab of the Utility. 
