@@ -1,5 +1,7 @@
 **FIRMWARE UPDATING VIA THE GOXLR UTILITY, WHILE WELL TESTED, IS FUNCTIONALITY EXPERIMENTAL. ANY ATTEMPT TO UPDATE YOUR FIRMWARE VIA THE UTILITY IS DONE SO AT YOUR OWN RISK. THE GOXLR UTILITY TEAM TAKES NO RESPONSIBILITY FOR ANY DAMAGE OR PROBLEMS CAUSED BY ATTEMPTS TO UPDATE YOUR FIRMWARE VIA THE GOXLR UTILITY. IF IN DOUBT, USE THE OFFICIAL APP FOR FIRMWARE UPDATING.**
 
+**IT SHOULD ALSO BE NOTED, TC-HELICON NO LONGER OFFICIALLY PROVIDE THE FIRMWARE FILES. THE UTILITY TEAM RE-HOST THE PREVIOUSLY PUBLICLY AVAILABLE FILES TO ALLOW USERS TO CONTINUE USING THEM. IF YOU DO NOT TRUST THE UTILITY TEAM TO PROVIDE UNMODIFIED FIRMWARE FILES, OR HAVE ANY DOUBTS AS TO OUR INTENTIONS, PLEASE DO NOT RUN THE FIRMWARE UPDATER.**
+
 The GoXLR Utility is released under the [MIT License](https://github.com/GoXLR-on-Linux/goxlr-utility/blob/main/LICENSE) and has no affiliation with TC-Helicon. This means that the end-user (that's you) must assume all responsibility for it's use, and that usage comes without warranty implied or otherwise. Again, usage in general is at your own risk. A device failure caused by using the GoXLR Utility will not be handled by the GoXLR Utility team, and may not be covered under warranty by TC-Helicon / MusicTribe.
 
 Now that the big, scary, but ultimately important message is out the way, lets talk about firmware updating.
