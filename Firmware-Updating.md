@@ -13,16 +13,25 @@ Version 1.2.0 of the GoXLR Utility now provides the ability to update the firmwa
 ## Update Sites
 The GoXLR Utility has a new option in `System` -> `Utility Settings` which allows you to choose which TC-Helicon update site you would like to use for the firmware update process. The GoXLR Supports a 'Live' and a 'Beta' Update site.
 
-The firmware files are provided by, and downloaded from, the official TC-Helicon update sites. `main.rs` contains the code:
+Prior to 1.2.4, the firmware files were provided by, and downloaded from, the official TC-Helicon update sites. `main.rs` contains the code:
 ```rust
 const FIRMWARE_PATHS: EnumMap<FirmwareSource, &str> = EnumMap::from_array([
     "https://mediadl.musictribe.com/media/PLM/sftp/incoming/hybris/import/GOXLR/",
     "https://mediadl.musictribe.com/media/PLM/sftp/incoming/hybris/import/FirmwareAssets/GOXLR/LiveTestArea/",
 ]);
 ```
-To utilise the sources `primary_worker.rs` has the `check_firmware_versions` method which downloads the update manifests from the aforementioned paths to confirm the versions, and `firmware_update.rs` contains the `download_firmware` function which handles downloading the files from the appropriate update site. 
 
-TL;DR: **The GoXLR Utility does not contain or distribute any GoXLR firmware files**, all files are fetched from the official TC-Helicon / MusicTribe update sites. This can be verified by looking at the code and the GitHub Actions when building the release versions of the Utility.
+Unfortunately, MusicTribe has stopped hosting those files. As of 1.2.4 the Utility team is re-hosting them to continue to allow GoXLR users to continue to use their devices with the latest possible firmware. `main.rs` now reads:
+```rust
+const FIRMWARE_PATHS: EnumMap<FirmwareSource, &str> = EnumMap::from_array([
+    "https://utility.frostycoolslug.com/update-site/stable/",
+    "https://utility.frostycoolslug.com/update-site/beta/",
+]);
+```
+
+If you have any questions or concerns about these changes, then please don't run the updates, and feel free to reach out. 
+
+To utilise the sources `primary_worker.rs` has the `check_firmware_versions` method which downloads the update manifests from the aforementioned paths to confirm the versions, and `firmware_update.rs` contains the `download_firmware` function which handles downloading the files from the appropriate update site. 
 
 ### 'Live' Site
 The live site contains the firmware for the current 'production' firmware, which at this point in time is the SubMix firmware released in July 2024.
@@ -33,9 +42,9 @@ The Beta site contains the firmware for the 'Mix 2' firmware, released in Octobe
 ## The Mix 2 Firmware
 The Mix 2 firmware is supported in this version of the GoXLR Utility, and will be presented on the routing table as expected. 
 
-If the Utility determines that you are not running an appropriate driver under Windows to handle this firmware, a banner will be placed at the bottom of the Utility's UI with a link to fetch the latest driver. Again, this link goes to the official TC-Helicon servers for the download. 
+If the Utility determines that you are not running an appropriate driver under Windows to handle this firmware, a banner will be placed at the bottom of the Utility's UI with a link to fetch the latest driver.
 
-For Linux users, we're working on support, initial behaviours will be available in `alsa-lib` and `alsa-ucm-conf` v1.2.14. These do not have a release date at this point.
+For Linux users, we're working on support, for rolling distros this should now be supported. For older distros, you'll need to wait until `alsa-ucm-conf` is updated.
 
 # Custom Firmware Uploading
 If you would like to use an official firmware that's not actively available on the update sites and have the binary file available, you can hold Ctrl + Shift when clicking the 'Firmware Update' button in the System tab of the Utility. 
