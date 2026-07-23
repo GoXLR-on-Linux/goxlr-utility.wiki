@@ -45,5 +45,5 @@ cp target/release/{goxlr-launcher,goxlr-daemon,goxlr-client,goxlr-defaults} ~/go
 
 From here, you should be able to (in dolphin, or another file mananger) naviagate to ~/goxlr-bin and double click on `goxlr-launcher` which will fire up the Utility and open the UI. If you go to System -> Utility Settings you can configure the Utility to auto-start on login, and pulling the UI up should be as simple as clicking the tray icon.
 
-Bonus
+#### Bonus
 If you'd like the UI wrapper app, you can download the .AppImage from [here](https://github.com/GoXLR-on-Linux/goxlr-utility-ui-wrapper-app/releases/tag/v0.0.6), put it into the ~/goxlr-bin directory, and just run it. It'll configure itself to replace the browser popup with the app popup.
